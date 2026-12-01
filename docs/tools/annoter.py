@@ -56,4 +56,11 @@ for L in ["fr","en","es"]:
     make("09_update","update",L,[("verBadge",None,6)],crop=["verBadge","aboutBtn"],margin=24,maxw=900)
     make("10_settings","settings",L,[("opt",1,8,"right")],crop=["box"],margin=24)
     make("08_ok","ok",L,[("ring",1),("verdictBox",2,-4),(lambda R:union([R["pk0"],R["pk1"]]),3)])
-print("images écrites dans", GUIDE)
+# captures sans annotation du README et de la page d'accueil du site (docs/screenshots/<nom>_<langue>.png)
+SHOTS=ROOT/"docs"/"screenshots"; SHOTS.mkdir(exist_ok=True)
+for L in ["fr","en","es"]:
+    for name,src in [("result","problems"),("clips","clips")]:
+        img=Image.open(OUT/f"{src}_{L}.png").convert("RGB")
+        if img.width>1440: img=img.resize((1440,round(img.height*1440/img.width)),Image.LANCZOS)
+        img.save(SHOTS/f"{name}_{L}.png",optimize=True)
+print("images écrites dans", GUIDE, "et", SHOTS)
