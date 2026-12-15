@@ -26,5 +26,5 @@ jobs:
       - name: cargo test -p companion-core
         run: cargo test -p companion-core
       # L'application compile-t-elle ? (vérification seulement, aucun installeur)
-      - name: cargo check -p bandua-mhl-companion-mhl-companion
+      - name: cargo check -p bandua-mhl-companion
         run: cargo check -p bandua-mhl-companion
