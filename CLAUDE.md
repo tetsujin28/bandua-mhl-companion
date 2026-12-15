@@ -52,7 +52,7 @@ cd src-tauri && cargo tauri dev       # lancer l'app
 
 ## Publier une version
 
-Changer le numéro dans `core/Cargo.toml`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` et la constante `VERSION` de `ui/app.js`. Dom crée ensuite la Release `vX.Y.Z` lui-même. Les fichiers produits : `Bandua_MHL_Companion_x.y.z_portable.exe`, `Bandua.MHL.Companion_x.y.z_x64-setup.exe` / `.msi`, `Bandua.MHL.Companion_x.y.z_universal.dmg`.
+Changer le numéro dans `core/Cargo.toml`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` et la constante `VERSION` de `ui/app.js`, ainsi que la version écrite en tête des trois modes d'emploi (`docs/GUIDE*.md`, ligne 6). Dom crée ensuite la Release `vX.Y.Z` lui-même. Les fichiers produits : `Bandua_MHL_Companion_x.y.z_portable.exe`, `Bandua.MHL.Companion_x.y.z_x64-setup.exe` / `.msi`, `Bandua.MHL.Companion_x.y.z_universal.dmg`.
 
 ## Code partagé avec Bandua
 
