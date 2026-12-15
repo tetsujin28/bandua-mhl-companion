@@ -7,11 +7,12 @@ Windows et macOS (binaire universel). Pas de Linux pour l'instant. Licence MIT.
 ## Règles de travail
 
 - **Ne jamais lancer de fabrication GitHub Actions sans que Dom le demande explicitement.** Cela inclut « Run workflow » (`workflow_dispatch`) et la publication d'une Release, qui déclenche aussi `build.yml`.
+- Les tests sous Windows et macOS se lancent sur GitHub avec `.github/workflows/tests.yml`, uniquement en posant l'étiquette `tests` sur une pull request, et seulement quand Dom le demande. Ce workflow ne fabrique ni ne publie rien.
 - **Toujours passer par une branche et une pull request**, fusionnée sur GitHub (commits « Verified »). Ne jamais pousser directement sur `main`.
 - **Aucun tiret cadratin (caractère U+2014)** dans les textes écrits pour Dom : interface, README, notes de version, messages de commit. Utiliser virgules, points ou parenthèses.
 - Échanges avec Dom en français. Commentaires et messages de commit en français, comme le code existant.
 - Interface et rapports **toujours en trois langues** (français, anglais, espagnol) : toute nouvelle chaîne s'ajoute dans les trois.
-- README : `README.md` (anglais, langue principale), `README.fr.md`, `README.es.md`, à tenir synchronisés. Le README et le mode d'emploi français vouvoient l'utilisateur, comme les autres apps.
+- README : `README.md` (anglais, langue principale), `README.fr.md`, `README.es.md`, à tenir synchronisés. Le README, le mode d'emploi et l'interface en français vouvoient l'utilisateur, comme les autres apps (l'espagnol tutoie).
 - Interface sombre, simple et soignée. Le vert et le rouge sont réservés aux statuts.
 
 ## Principe non négociable
@@ -55,4 +56,4 @@ Changer le numéro dans `core/Cargo.toml`, `src-tauri/Cargo.toml`, `src-tauri/ta
 
 ## Code partagé avec Bandua
 
-`hash.rs`, `rawio.rs` et `clips.rs` sont dérivés de ceux de Bandua. Une correction de fiabilité faite ici (cache, lectures bornées, reconnaissance des clips) est probablement à reporter dans Bandua, et inversement : le signaler à Dom.
+`hash.rs`, `rawio.rs`, `clips.rs` et `awake.rs` (pas de mise en veille pendant le contrôle) sont dérivés de ceux de Bandua. Comparés le 15 décembre 2026 : `clips.rs` identique ; `rawio.rs` équivalent pour la lecture (Bandua l'a seulement réorganisé en `SizedReader` pour sa copie à la chaîne et y a ajouté des fonctions d'écriture inutiles ici) ; `hash.rs` plus complet ici, pour lire les MHL d'autres logiciels. Une correction de fiabilité faite ici (cache, lectures bornées, reconnaissance des clips) est probablement à reporter dans Bandua, et inversement : le signaler à Dom.

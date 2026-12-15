@@ -22,7 +22,8 @@ SEL = {"zone": "#zone", "pickFolder": "#pickFolder", "pickMhl": "#pickMhl", "dro
        "badRow": "#pane tr:has(.bad), #pane tr.bad", "go": "#go", "exportBtn": "#exportBtn", "newBtn": "#newBtn", "footMsg": "#footMsg",
        "lang": "header #lang", "aboutBtn": "#aboutBtn", "chip": "#chip", "toast": "#toast .toast", "modalBox": ".modal .box",
        "warnb": ".warnb", "closeAbout": "#closeAbout", "verBadge": "#verBadge", "settingsBtn": "#settingsBtn",
-       "opt": ".box .opt", "box": ".modal .box"}
+       "opt": ".box .opt", "box": ".modal .box", "optUpdate": "label.opt:has(#optUpdate)", "optSound": "label.opt:has(#optSound)",
+       "mexport": "#mexport", "mclose": "#mclose"}
 OK_ONLY = """(() => { const o = onEvent; onEvent = (e) => {
   if (e.type === 'issue') return;
   if (e.type === 'package_done') { const r = e.result; r.issues = []; r.extra = []; r.extra_total = 0; r.ok_files = r.checked; r.clips.forEach(c => { c.status = 'ok'; c.bad = 0; }); }
@@ -53,7 +54,7 @@ async def fresh(b, lang, ack=True):
     await page.add_style_tag(content="#demoTag{display:none!important}")
     return page
 
-async def versions_shots(b, lang, fresh, shot, newer="0.3.0"):
+async def versions_shots(b, lang, fresh, shot, newer="0.3.1"):
     """Badge « nouvelle version » et fenêtre de réglages, recherche de version simulée."""
     page = await fresh(b, lang)
     async def releases(route, *_):
@@ -86,7 +87,9 @@ async def main(lang):
         await page.click("#tabs [data-tab=problems]"); await page.click("#exportBtn"); await page.clock.run_for(300); await shot(page, f"export_{lang}")
         page = await fresh(b, lang); await page.clock.run_for(300); await page.evaluate(OK_ONLY)
         await page.click("#pickFolder"); await page.clock.run_for(1000); await page.click("#go")
-        await until(page, "S.phase==='done'"); await page.clock.run_for(300); await shot(page, f"ok_{lang}")
+        # fenêtre verte de fin, puis l'écran une fois la fenêtre fermée
+        await until(page, "S.phase==='done'"); await page.clock.run_for(300); await shot(page, f"done_{lang}")
+        await page.click("#mclose"); await page.clock.run_for(200); await shot(page, f"ok_{lang}")
         await versions_shots(b, lang, fresh, shot)
         await b.close()
 

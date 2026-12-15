@@ -33,8 +33,8 @@ Ve a la **[página de Releases](https://github.com/tetsujin28/bandua-mhl-compani
 ## Uso
 
 1. **Suelta la carpeta del material** en la ventana (o elígela, o elige un solo archivo `.mhl`). La app encuentra todos los MHL que contiene, aunque estén repartidos en varios días, cámaras y tarjetas.
-2. Haz clic en **Iniciar el control**. Cada archivo se vuelve a leer desde el disco, sin pasar por la caché del sistema, y su hash se compara con el MHL.
-3. Lee el resultado. La pestaña **Problemas** muestra cada archivo dañado con el nombre de su clip, el tipo de problema y un botón **Mostrar** que lo abre en el Finder o el Explorador. **Clips** muestra cada clip con su estado, **Fuera del MHL** los archivos que no se han podido controlar.
+2. Haz clic en **Iniciar el control**. Cada archivo se vuelve a leer desde el disco, sin pasar por la caché del sistema, y su hash se compara con el MHL. El ordenador no entra en reposo durante el control.
+3. Lee el resultado. Si todo está intacto, una ventana verde lo confirma, y un sonido avisa del final (ajustable en los Ajustes). La pestaña **Problemas** muestra cada archivo dañado con el nombre de su clip, el tipo de problema y un botón **Mostrar** que lo abre en el Finder o el Explorador. **Clips** muestra cada clip con su estado, **Fuera del MHL** los archivos que no se han podido controlar.
 4. **Exporta el informe** (archivo de texto) para enviarlo a producción o al DIT.
 
 | Estado | Significado |

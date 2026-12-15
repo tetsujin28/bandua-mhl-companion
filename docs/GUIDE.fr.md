@@ -63,7 +63,7 @@ Au lancement, Bandua MHL Companion demande une fois à GitHub si une version plu
 
 <p align="center"><img src="guide/09_update_fr.png" width="520" alt="Une nouvelle version est disponible"></p>
 
-La roue dentée ouvre les **Réglages**. La case **Vérifier les nouvelles versions** (1) est cochée par défaut ; décochez-la pour que l'application ne contacte jamais GitHub. Aucune autre donnée n'est envoyée lors de cette vérification.
+La roue dentée ouvre les **Réglages**. La case **Vérifier les nouvelles versions** (1) est cochée par défaut ; décochez-la pour que l'application ne contacte jamais GitHub. Aucune autre donnée n'est envoyée lors de cette vérification. La case **Jouer un son à la fin** (2), cochée elle aussi par défaut, règle le son qui signale la fin du contrôle.
 
 <p align="center"><img src="guide/10_settings_fr.png" width="620" alt="Les réglages"></p>
 
@@ -99,7 +99,7 @@ Pendant le contrôle :
 4. les **problèmes** s'affichent au fur et à mesure, sans attendre la fin ;
 5. le bouton devient **Annuler**. Cliquez dessus, puis sur **Confirmer l'annulation** dans les trois secondes. Un contrôle interrompu donne un résultat incomplet.
 
-Chaque fichier est relu **depuis le disque**, en contournant le cache du système. Le contrôle porte donc vraiment sur ce qui est écrit sur le disque. Le temps dépend surtout de la vitesse du disque : comptez la durée d'une lecture complète des rushes.
+Chaque fichier est relu **depuis le disque**, en contournant le cache du système. Le contrôle porte donc vraiment sur ce qui est écrit sur le disque. Le temps dépend surtout de la vitesse du disque : comptez la durée d'une lecture complète des rushes. Pendant le contrôle, l'ordinateur ne se met pas en veille de lui-même (Windows et macOS) ; l'écran peut s'éteindre, mais laissez ouvert le capot d'un portable.
 
 ## 5. Lire le résultat
 
@@ -110,6 +110,10 @@ Chaque fichier est relu **depuis le disque**, en contournant le cache du systèm
 1. Le cercle passe au vert, avec la mention *terminé*.
 2. Le bandeau **✓ RUSHES INTACTS** confirme que chaque fichier est identique à son MHL.
 3. Chaque fiche MHL indique *intact*.
+
+Une fenêtre verte **Rushes intacts** résume le contrôle (nombre de fichiers, durée, débit moyen) et propose **Exporter le rapport** (1). Un son signale la fin, deux notes montantes si tout est intact, descendantes s'il y a des problèmes ; il se coupe dans les Réglages.
+
+<p align="center"><img src="guide/11_done_fr.png" width="620" alt="Rushes intacts"></p>
 
 ### Il y a des problèmes
 

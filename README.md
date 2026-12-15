@@ -33,8 +33,8 @@ Go to the **[Releases page](https://github.com/tetsujin28/bandua-mhl-companion/r
 ## How to use it
 
 1. **Drop the footage folder** onto the window (or choose it, or pick a single `.mhl` file). The app finds every MHL inside, even across several days, cameras and cards.
-2. Click **Start the check**. Every file is read back from the drive, bypassing the system cache, and its hash is compared to the MHL.
-3. Read the verdict. The **Problems** tab lists each damaged file with its clip name, what went wrong and a **Show** button that opens it in Finder or Explorer. **Clips** shows every clip with its status, **Not in MHL** lists files that could not be checked.
+2. Click **Start the check**. Every file is read back from the drive, bypassing the system cache, and its hash is compared to the MHL. The computer does not go to sleep during the check.
+3. Read the verdict. If everything is intact, a green window confirms it, and a sound marks the end (adjustable in the Settings). The **Problems** tab lists each damaged file with its clip name, what went wrong and a **Show** button that opens it in Finder or Explorer. **Clips** shows every clip with its status, **Not in MHL** lists files that could not be checked.
 4. **Export the report** (text file) to send back to the production or the DIT.
 
 | Status | Meaning |
