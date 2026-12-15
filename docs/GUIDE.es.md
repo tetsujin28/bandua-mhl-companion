@@ -63,7 +63,7 @@ Al iniciar, Bandua MHL Companion pregunta una vez a GitHub si existe una versió
 
 <p align="center"><img src="guide/09_update_es.png" width="520" alt="Hay una nueva versión disponible"></p>
 
-La rueda dentada abre los **Ajustes**. La casilla **Buscar nuevas versiones** (1) está marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación.
+La rueda dentada abre los **Ajustes**. La casilla **Buscar nuevas versiones** (1) está marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación. La casilla **Reproducir un sonido al final** (2), también marcada por defecto, controla el sonido que avisa del final del control.
 
 <p align="center"><img src="guide/10_settings_es.png" width="620" alt="Los ajustes"></p>
 
@@ -99,7 +99,7 @@ Durante el control:
 4. los **problemas** aparecen a medida que se encuentran, sin esperar al final;
 5. el botón pasa a **Cancelar**. Haz clic en él y luego en **Confirmar la cancelación** antes de tres segundos. Un control interrumpido da un resultado incompleto.
 
-Cada archivo se relee **desde el disco**, evitando la caché del sistema, así que el control cubre de verdad lo que está escrito en el disco. El tiempo depende sobre todo de la velocidad del disco: cuenta lo que dura una lectura completa del material.
+Cada archivo se relee **desde el disco**, evitando la caché del sistema, así que el control cubre de verdad lo que está escrito en el disco. El tiempo depende sobre todo de la velocidad del disco: cuenta lo que dura una lectura completa del material. Durante el control, el ordenador no entra en reposo por sí solo (Windows y macOS); la pantalla puede apagarse, pero deja abierta la tapa del portátil.
 
 ## 5. Leer el resultado
 
@@ -110,6 +110,10 @@ Cada archivo se relee **desde el disco**, evitando la caché del sistema, así q
 1. El círculo pasa a verde, con la palabra *terminado*.
 2. La franja **✓ MATERIAL INTACTO** confirma que cada archivo es idéntico a su MHL.
 3. Cada ficha MHL indica *intacto*.
+
+Una ventana verde **Material intacto** resume el control (número de archivos, duración, velocidad media) y propone **Exportar el informe** (1). Un sonido avisa del final, dos notas ascendentes si todo está intacto, descendentes si hay problemas; puedes desactivarlo en los Ajustes.
+
+<p align="center"><img src="guide/11_done_es.png" width="620" alt="Material intacto"></p>
 
 ### Hay problemas
 

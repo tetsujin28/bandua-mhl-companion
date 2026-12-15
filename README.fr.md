@@ -33,8 +33,8 @@ Allez sur la **[page des Releases](https://github.com/tetsujin28/bandua-mhl-comp
 ## Utilisation
 
 1. **Déposez le dossier des rushes** sur la fenêtre (ou choisissez-le, ou choisissez un seul fichier `.mhl`). L'app trouve tous les MHL qu'il contient, même répartis sur plusieurs jours, caméras et cartes.
-2. Cliquez sur **Lancer le contrôle**. Chaque fichier est relu depuis le disque, sans passer par le cache du système, et son hash est comparé au MHL.
-3. Lisez le verdict. L'onglet **Problèmes** liste chaque fichier abîmé avec le nom de son clip, la nature du problème et un bouton **Afficher** qui l'ouvre dans le Finder ou l'Explorateur. **Clips** montre chaque clip avec son statut, **Hors MHL** les fichiers qui n'ont pas pu être contrôlés.
+2. Cliquez sur **Lancer le contrôle**. Chaque fichier est relu depuis le disque, sans passer par le cache du système, et son hash est comparé au MHL. L'ordinateur ne se met pas en veille pendant le contrôle.
+3. Lisez le verdict. Si tout est intact, une fenêtre verte le confirme, et un son signale la fin (réglable dans les Réglages). L'onglet **Problèmes** liste chaque fichier abîmé avec le nom de son clip, la nature du problème et un bouton **Afficher** qui l'ouvre dans le Finder ou l'Explorateur. **Clips** montre chaque clip avec son statut, **Hors MHL** les fichiers qui n'ont pas pu être contrôlés.
 4. **Exportez le rapport** (fichier texte) pour le renvoyer à la production ou au DIT.
 
 | Statut | Signification |

@@ -1,6 +1,7 @@
 //! Bandua MHL Companion : contrôle de l'intégrité des rushes reçus à partir de
 //! leurs MHL. Le moteur ne fait que lire : rien n'est jamais écrit à côté des rushes.
 
+pub mod awake;
 pub mod clips;
 pub mod hash;
 pub mod mhl;
@@ -170,6 +171,8 @@ fn io_msg(e: &io::Error) -> String {
 
 /// Contrôle les paquets donnés (dans l'ordre) en relisant chaque fichier depuis le disque.
 pub fn verify(source: &Path, packages: &[Package], cancel: &AtomicBool, emit: &mut dyn FnMut(Event)) -> Report {
+    // Pas de mise en veille tant que le contrôle n'est pas terminé
+    let _awake = awake::KeepAwake::new();
     let started = Local::now();
     let t0 = Instant::now();
     let total_files: usize = packages.iter().map(|p| p.total_files).sum();

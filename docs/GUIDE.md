@@ -63,7 +63,7 @@ At startup, Bandua MHL Companion asks GitHub once whether a newer version exists
 
 <p align="center"><img src="guide/09_update_en.png" width="520" alt="A new version is available"></p>
 
-The gear opens the **Settings**. The **Check for new versions** box (1) is ticked by default; untick it so the app never contacts GitHub. No other data is sent during this check.
+The gear opens the **Settings**. The **Check for new versions** box (1) is ticked by default; untick it so the app never contacts GitHub. No other data is sent during this check. The **Play a sound at the end** box (2), also ticked by default, controls the sound that marks the end of the check.
 
 <p align="center"><img src="guide/10_settings_en.png" width="620" alt="The settings"></p>
 
@@ -99,7 +99,7 @@ During the check:
 4. **problems** appear as they are found, without waiting for the end;
 5. the button becomes **Cancel**. Click it, then **Confirm cancel** within three seconds. A cancelled check gives an incomplete result.
 
-Every file is read back **from the drive**, with the system cache bypassed, so the check really covers what is written on the drive. The time mostly depends on the drive speed: count the time of a full read of the footage.
+Every file is read back **from the drive**, with the system cache bypassed, so the check really covers what is written on the drive. The time mostly depends on the drive speed: count the time of a full read of the footage. During the check, the computer does not go to sleep on its own (Windows and macOS); the screen can turn off, but keep a laptop's lid open.
 
 ## 5. Reading the result
 
@@ -110,6 +110,10 @@ Every file is read back **from the drive**, with the system cache bypassed, so t
 1. The ring turns green and reads *done*.
 2. The **✓ FOOTAGE INTACT** banner confirms that every file matches its MHL.
 3. Each MHL card reads *intact*.
+
+A green **Footage intact** window sums up the check (number of files, duration, average speed) and offers **Export the report** (1). A sound marks the end, two rising notes if everything is intact, falling ones if there are problems; you can turn it off in the Settings.
+
+<p align="center"><img src="guide/11_done_en.png" width="620" alt="Footage intact"></p>
 
 ### There are problems
 

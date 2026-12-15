@@ -4,7 +4,7 @@
 use crate::{Kind, Report, Status, APP_AUTHOR, APP_NAME, APP_VERSION};
 use std::fmt::Write as _;
 
-fn t(lang: &str, key: &str) -> &'static str {
+pub(crate) fn t(lang: &str, key: &str) -> &'static str {
     let i = match lang {
         "en" => 1,
         "es" => 2,

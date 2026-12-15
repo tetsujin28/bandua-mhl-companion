@@ -6,7 +6,7 @@ const DEMO = !TAURI;
 const invoke = DEMO ? null : TAURI.core.invoke;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let VERSION = "0.2.0"; // remplacé au démarrage par la version de l'application (tauri.conf.json)
+let VERSION = "0.3.0"; // remplacé au démarrage par la version de l'application (tauri.conf.json)
 const SITE = "https://tetsujin28.github.io";
 
 function store(k, v) {
@@ -394,6 +394,10 @@ function onEvent(e) {
       S.report = e.report;
       S.phase = "done";
       S.cancelArm = S.cancelling = false;
+      if (!e.report.cancelled) {
+        if (store("bmc_sound") !== "0") ding(e.report.ok);
+        if (e.report.ok) setTimeout(showDone, 0);
+      }
       break;
   }
   render();
@@ -519,16 +523,55 @@ function openReleases() {
 
 function settings() {
   const m = $("modal");
-  const on = store("bmc_update") !== "0";
+  const on = store("bmc_update") !== "0", snd = store("bmc_sound") !== "0";
   m.innerHTML = `<div class="modal"><div class="box">
     <h2>${esc(t("settings"))}</h2>
+    <h4>${esc(t("sound_title"))}</h4>
+    <label class="opt"><input type="checkbox" id="optSound"${snd ? " checked" : ""}><span>${esc(t("sound_opt"))}</span></label>
+    <p>${esc(t("sound_sub"))}</p>
     <h4>${esc(t("updates_title"))}</h4>
     <label class="opt"><input type="checkbox" id="optUpdate"${on ? " checked" : ""}><span>${esc(t("update_check"))}</span></label>
     <p>${esc(t("update_check_sub"))}</p>
     <div class="acts"><span></span><button class="go" id="closeSettings">${esc(t("close"))}</button></div>
   </div></div>`;
   $("optUpdate").onchange = () => { store("bmc_update", $("optUpdate").checked ? "1" : "0"); checkUpdate(); };
+  // à l'activation, on fait entendre le son
+  $("optSound").onchange = () => { store("bmc_sound", $("optSound").checked ? "1" : "0"); if ($("optSound").checked) ding(true); };
   $("closeSettings").onclick = () => { m.innerHTML = ""; };
+}
+
+
+// Fenêtre verte quand tous les rushes sont intacts (comme dans Bandua)
+function showDone() {
+  const r = S.report; if (!r || !r.ok) return;
+  const check = `<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="var(--ok)" stroke-width="3"/><path d="M13 22.5l6 6 12-13" fill="none" stroke="var(--ok)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const rate = r.duration_s ? Math.round(r.total_bytes / r.duration_s / 1e6) : 0;
+  $("modal").innerHTML = `<div class="modal"><div class="box done">
+    <h2>${check}<div>${esc(t("pop_title"))}</div></h2>
+    <p style="margin-top:14px">${esc(t("pop_sub", { n: r.ok_files, t: clock(r.duration_s), r: rate }))}</p>
+    <div class="acts"><button class="sec" id="mclose">${esc(t("close"))}</button>
+      <button class="go" id="mexport">${esc(t("export"))}</button></div></div></div>`;
+  $("mclose").onclick = () => { $("modal").innerHTML = ""; };
+  $("mexport").onclick = () => { $("modal").innerHTML = ""; exportReport(); };
+}
+
+function ding(ok) { try { new Audio("data:audio/wav;base64," + chime(ok)).play().catch(() => {}); } catch {} }
+
+// petit signal sonore généré (deux notes montantes si tout est intact, descendantes sinon)
+function chime(ok) {
+  const sr = 22050, notes = ok ? [880, 1320] : [440, 330], dur = 0.16, n = Math.floor(sr * dur * notes.length);
+  const buf = new DataView(new ArrayBuffer(44 + n * 2));
+  const w = (o, s) => [...s].forEach((c, i) => buf.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); buf.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); buf.setUint32(16, 16, true); buf.setUint16(20, 1, true);
+  buf.setUint16(22, 1, true); buf.setUint32(24, sr, true); buf.setUint32(28, sr * 2, true); buf.setUint16(32, 2, true);
+  buf.setUint16(34, 16, true); w(36, "data"); buf.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    const tt = i / sr, f = notes[Math.min(notes.length - 1, Math.floor(tt / dur))], lt = tt % dur;
+    const env = Math.min(1, lt * 60) * Math.exp(-lt * 14);
+    buf.setInt16(44 + i * 2, Math.sin(2 * Math.PI * f * tt) * env * 9000, true);
+  }
+  let s = ""; new Uint8Array(buf.buffer).forEach((b) => (s += String.fromCharCode(b)));
+  return btoa(s);
 }
 
 // ------------------------------------------------------------------ liaisons
