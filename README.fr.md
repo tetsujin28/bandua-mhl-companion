@@ -63,7 +63,6 @@ Les clips sont reconnus pour RED (dossiers `.RDC`), ARRI (MXF et séquences ARRI
 Nécessite [Rust](https://rustup.rs) et les [prérequis de Tauri 2](https://tauri.app/start/prerequisites/).
 
 ```
-cargo test -p companion-core
 cargo install tauri-cli --version "^2" --locked
 cd src-tauri && cargo tauri build
 ```
