@@ -63,7 +63,6 @@ Clips are recognised for RED (`.RDC` folders), ARRI (MXF and ARRIRAW sequences),
 Requires [Rust](https://rustup.rs) and the [Tauri 2 prerequisites](https://tauri.app/start/prerequisites/).
 
 ```
-cargo test -p companion-core
 cargo install tauri-cli --version "^2" --locked
 cd src-tauri && cargo tauri build
 ```
