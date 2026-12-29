@@ -12,7 +12,7 @@ Windows et macOS (binaire universel). Pas de Linux pour l'instant. Licence MIT.
 - **Aucun tiret cadratin (caractère U+2014)** dans les textes écrits pour Dom : interface, README, notes de version, messages de commit. Utiliser virgules, points ou parenthèses.
 - Échanges avec Dom en français. Commentaires et messages de commit en français, comme le code existant.
 - Interface et rapports **toujours en trois langues** (français, anglais, espagnol) : toute nouvelle chaîne s'ajoute dans les trois.
-- **Textes publics** (README, modes d'emploi, notes de version, site) : ne mentionner que les nouvelles fonctions, les corrections de bugs, les améliorations, ce qui est supprimé et, au besoin, les mises en garde par rapport aux versions précédentes. Jamais les méthodes de travail, les essais ni les tests (ni comment, ni avec quels fichiers, ni ce qui reste à tester).
+- **Textes publics** (README, modes d'emploi, notes de version, site) : ne mentionner que les nouvelles fonctions, les corrections de bugs, les améliorations, ce qui est supprimé et, au besoin, les mises en garde par rapport aux versions précédentes. Jamais les méthodes de travail, les essais ni les tests (ni comment, ni avec quels fichiers, ni ce qui reste à tester). Ne pas évoquer d'hypothétique version Linux.
 - README : `README.md` (anglais, langue principale), `README.fr.md`, `README.es.md`, à tenir synchronisés. Le README, le mode d'emploi et l'interface en français vouvoient l'utilisateur, comme les autres apps (l'espagnol tutoie).
 - Interface sombre, simple et soignée. Le vert et le rouge sont réservés aux statuts.
 
